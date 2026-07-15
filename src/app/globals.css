@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* BRAND DESIGN SYSTEM - V-Marine Services / RISING Group */
+/* Inspired by the official visiting card - Navy & Gold palette */
+
+:root {
+  --background: #f7f5f0;
+  --foreground: #0f1b2d;
+  --muted: #eae7e0;
+  --muted-foreground: #6b7280;
+  --border: #d6d2c8;
+  --input: #d6d2c8;
+  --card: #ffffff;
+  --card-foreground: #0f1b2d;
+
+  --brand-navy: #0f1b2d;
+  --brand-navy-light: #1a2744;
+  --brand-gold: #c8a84e;
+  --brand-gold-light: #e8d4a8;
+  --brand-gold-dark: #b8943f;
+  --brand-teal: #1a7a8a;
+  --brand-warm: #f7f5f0;
+}
+
+.dark {
+  --background: #0a111f;
+  --foreground: #eae7e0;
+  --muted: #141e2f;
+  --muted-foreground: #94a3b8;
+  --border: #1e2d47;
+  --input: #1e2d47;
+  --card: #0f1b2d;
+  --card-foreground: #eae7e0;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* Brand gold accent underline for headings */
+.heading-accent {
+  position: relative;
+  display: inline-block;
+}
+.heading-accent::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(to right, #c8a84e, #b8943f);
+  border-radius: 1px;
+}
+
+/* Gold accent left border for cards */
+.card-accent {
+  border-left: 3px solid #c8a84e;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+    font-family: 'Georgia', 'Times New Roman', serif !important;
+  }
+  @page {
+    margin: 15mm;
+    size: auto;
+  }
+}

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" fill="none">
+  <defs>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1b2d" />
+      <stop offset="100%" stop-color="#1a2744" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c8a84e" />
+      <stop offset="100%" stop-color="#b8943f" />
+    </linearGradient>
+  </defs>
+
+  <!-- Logo Mark - Stylized Anchor/V Combination -->
+  <g transform="translate(10, 10)">
+    <!-- Outer shield/compass ring -->
+    <circle cx="50" cy="50" r="48" fill="url(#logoGrad)" />
+    <circle cx="50" cy="50" r="42" fill="none" stroke="url(#accentGrad)" stroke-width="1.5" />
+    
+    <!-- Stylized V shape (V-Marine) forming anchor -->
+    <path d="M26 65 L50 28 L74 65" stroke="url(#accentGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    
+    <!-- Anchor crossbar -->
+    <line x1="36" y1="45" x2="64" y2="45" stroke="url(#accentGrad)" stroke-width="2.5" stroke-linecap="round" />
+    
+    <!-- Anchor base curve -->
+    <path d="M26 65 Q22 75 30 78 Q38 80 50 76 Q62 80 70 78 Q78 75 74 65" stroke="url(#accentGrad)" stroke-width="2.5" stroke-linecap="round" fill="none" />
+    
+    <!-- Anchor ring at top -->
+    <circle cx="50" cy="22" r="4" stroke="url(#accentGrad)" stroke-width="2" fill="none" />
+
+    <!-- Star/compass point -->
+    <circle cx="50" cy="50" r="3" fill="#c8a84e" />
+    
+    <!-- Small decorative dots on ring -->
+    <circle cx="50" cy="8" r="2" fill="#c8a84e" opacity="0.6" />
+    <circle cx="50" cy="92" r="2" fill="#c8a84e" opacity="0.6" />
+    <circle cx="8" cy="50" r="2" fill="#c8a84e" opacity="0.6" />
+    <circle cx="92" cy="50" r="2" fill="#c8a84e" opacity="0.6" />
+  </g>
+
+  <!-- Company Name -->
+  <g transform="translate(115, 0)">
+    <text x="0" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="bold" fill="#0f1b2d" letter-spacing="3">
+      V-MARINE
+    </text>
+    <text x="0" y="65" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#b8943f" letter-spacing="6">
+      SERVICES
+    </text>
+    <line x1="0" y1="78" x2="210" y2="78" stroke="#c8a84e" stroke-width="1" />
+    <text x="0" y="95" font-family="Arial, sans-serif" font-size="9" fill="#6b7280" letter-spacing="4">
+      SHIP CHANDLERS &amp; MARINE ENGINEERS
+    </text>
+    <text x="210" y="95" font-family="Arial, sans-serif" font-size="7" fill="#c8a84e" letter-spacing="2" text-anchor="end">
+      ★ RISING GROUP ★
+    </text>
+  </g>
+</svg>
