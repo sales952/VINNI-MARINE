@@ -3,10 +3,29 @@ import { signToken } from '@/lib/auth';
 import { getDb } from '@/lib/db';
 import bcrypt from 'bcryptjs';
 
+/**
+ * Ensure the default Administrator account (admin / admin123) always exists.
+ * This runs on every login attempt so the admin account is always available
+ * even if the database is empty (fresh deploy, deleted users, or Vercel cold start).
+ */
+function ensureAdminUser(db: any) {
+  const existingUser = db.prepare('SELECT id FROM users WHERE username = ?').get('admin');
+  if (!existingUser) {
+    console.log('[Auth] Default admin user not found — creating Administrator account');
+    const hashedPassword = bcrypt.hashSync('admin123', 10);
+    db.prepare('INSERT INTO users (username, password, name, role) VALUES (?, ?, ?, ?)').run(
+      'admin', hashedPassword, 'Administrator', 'admin'
+    );
+  }
+}
+
 export async function POST(req: NextRequest) {
   try {
     const { username, password } = await req.json();
     const db = getDb();
+
+    // Guarantee the default admin account exists before any login attempt
+    ensureAdminUser(db);
     
     const user = db.prepare('SELECT * FROM users WHERE username = ?').get(username) as any;
     if (!user) {
@@ -35,6 +54,7 @@ export async function POST(req: NextRequest) {
       },
     });
   } catch (error) {
+    console.error('[Auth] Login error:', error);
     return NextResponse.json({ error: 'Login failed' }, { status: 500 });
   }
 }

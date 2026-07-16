@@ -3,7 +3,12 @@ import path from 'path';
 import fs from 'fs';
 import bcrypt from 'bcryptjs';
 
-const dbPath = path.join(process.cwd(), 'data', 'marine-supply.db');
+// On Vercel (serverless), only /tmp is writable. Use it so the database
+// can be created during cold starts. Locally, use the project's data directory.
+const dbDir = process.env.VERCEL
+  ? path.join('/tmp', 'data')
+  : path.join(process.cwd(), 'data');
+const dbPath = path.join(dbDir, 'marine-supply.db');
 
 let db: Database.Database;
 
